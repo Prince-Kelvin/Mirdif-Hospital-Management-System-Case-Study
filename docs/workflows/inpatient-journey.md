@@ -18,6 +18,17 @@ This reflects the hospital's capacity constraints and the role of proximity in i
 
 The same broad doctor-led assessment and specialist placement considerations may apply to non-emergency inpatients following consultation. The patient's digital record is made available to authorised staff for ongoing care and ward rounds.
 
+### Discharge and financial clearance
+
+The discharge process begins when the doctor reviews the patient, confirms that the patient is ready to leave, and updates the patient's record. The Medical Records Team and Nursing Team receive notifications that the patient is ready for discharge. The patient's record and billing details are then sent to the Billing Department for payment verification and clearance.
+
+The Billing Department follows one of two routes:
+
+- **Health insurance:** Billing verifies the patient's insurance arrangements, submits the bill/claim to the health insurance provider, and proceeds when the insurer accepts the claim. The patient is then cleared to leave.
+- **Direct payment:** Billing sends the bill to the patient's room. The patient's parent, guardian, caregiver or other responsible representative makes payment at the Accounts Department. The representative returns with the receipt and presents it to the Nursing Team. The payment confirmation is then updated on the patient's record, after which the patient is cleared to leave.
+
+This separates clinical discharge readiness, which is confirmed by the doctor, from financial clearance, which is handled through Billing and either the insurer or Accounts Department. The process description does not specify any additional discharge authorisation, insurer settlement timing, or the exact system integration between Billing, Accounts and the patient record.
+
 ### Bed turnover after a patient leaves
 
 Each department has a defined bed capacity. When a patient leaves a bed through discharge, referral/transfer to another hospital, or death, the bed does **not** immediately become available for another patient. It is placed on hold for approximately 24 hours while housekeeping cleans and prepares it, including changing the sheets. Once preparation is complete, the **Housekeeping Manager** updates the bed record in the Hospital Management System. The **Ward Nurse/Matron** validates the update, and the **Medical Records Team** is notified. Following the validation, the bed status is updated to **Vacant**, making it available for a new patient. The approximate 24-hour hold is not itself the trigger for vacancy; completion of housekeeping, the manager's update and the ward nursing validation are the relevant steps.
@@ -82,8 +93,37 @@ flowchart LR
         Z[Authorised staff review and update patient information]
     end
 
-    subgraph Discharge
-        AA[Patient leaves through discharge, transfer or death]
+    subgraph DoctorDischarge["Doctor"]
+        DC1[Review patient and confirm readiness for discharge]
+        DC2[Update patient record with discharge readiness]
+    end
+
+    subgraph Notifications["Hospital Management System"]
+        DC3[Notify Medical Records Team]
+        DC4[Notify Nursing Team]
+        DC5[Send patient record and billing details to Billing]
+    end
+
+    subgraph Billing["Billing Department"]
+        DC6[Verify payment status and insurance coverage]
+        DC7{Patient using health insurance?}
+        DC8[Bill health insurance provider]
+        DC9[Receive insurer claim acceptance]
+        DC10[Send bill to patient's room]
+    end
+
+    subgraph Accounts["Accounts Department"]
+        DC11[Patient representative pays bill]
+        DC12[Issue payment receipt]
+    end
+
+    subgraph NursingClearance["Nursing Team"]
+        DC13[Receive payment receipt]
+        DC14[Update patient record with payment confirmation]
+    end
+
+    subgraph Discharge["Discharge / patient exit"]
+        AA[Patient is cleared and leaves hospital]
         AB[Patient bed is released for turnover]
         AA --> AB
     end
@@ -123,7 +163,14 @@ flowchart LR
     U -->|Yes| O --> V --> W --> Z
     U -->|No, and patient is stable| X --> Y
     P --> Z
-    Z -->|When inpatient stay ends| AA
+    Z --> DC1
+    DC1 --> DC2 --> DC3
+    DC2 --> DC4
+    DC2 --> DC5 --> DC6 --> DC7
+    DC7 -->|Yes| DC8 --> DC9 --> AA
+    DC7 -->|No, direct payment| DC10 --> DC11 --> DC12 --> DC13 --> DC14 --> AA
+    DC3 --> DC5
+    DC4 --> DC13
     AB --> AC
     AC --> AF
     AH --> AI --> AG
@@ -151,4 +198,12 @@ The Medical Records Team lane reflects the confirmed responsibility for collecti
 - The Ward Nurse/Matron validates the bed-status update.
 - The Medical Records Team receives notification of the update.
 - Following validation, the bed is updated to Vacant and becomes available for another patient.
-- The patient journey ends through discharge or, where applicable, transfer of care to another hospital.
+- The doctor confirms discharge readiness and updates the patient's record.
+- The Medical Records Team and Nursing Team receive discharge-readiness notifications.
+- The patient's record and billing details are sent to the Billing Department.
+- Billing verifies payment status and whether the patient is covered by health insurance.
+- For insured patients, Billing submits the bill/claim to the insurer; insurer claim acceptance is the stated clearance point.
+- For direct payment, Billing sends the bill to the patient's room; a parent, guardian, caregiver or other responsible representative pays at the Accounts Department.
+- The representative returns the receipt to the Nursing Team, which updates payment confirmation on the patient's record.
+- The patient leaves after the applicable financial clearance route is completed.
+- The patient bed then enters the housekeeping turnover process described above.
