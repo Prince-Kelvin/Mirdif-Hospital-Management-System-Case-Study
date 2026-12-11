@@ -1,12 +1,45 @@
-flowchart TD
-    A[Clinical stakeholders evaluate options] --> B[Approved consumable brands identified]
-    B --> C[Procurement places order]
-    C --> D[Central store receives items]
-    D --> E[Items stocked and recorded]
-    E --> F[Department submits system request]
-    F --> G[Store fulfils request]
-    G --> H[Department receives and monitors stock]
-    H --> I{At or below replenishment threshold?}
-    I -- Yes --> F
-    I -- No --> J[Consumable used in patient care]
-    J --> K[Item discarded under hospital procedure]
+flowchart LR
+    subgraph ClinicalStakeholders["Clinical stakeholders"]
+        A[Evaluate consumable options and vendors]
+        B[Identify approved consumable brands]
+        A --> B
+    end
+
+    subgraph Procurement
+        C[Order approved consumables]
+    end
+
+    subgraph CentralStore["Central store"]
+        D[Receive consumables]
+        E[Stock and record items]
+        G[Fulfil departmental request]
+        D --> E
+    end
+
+    subgraph Departments["Hospital departments"]
+        F[Submit request through the HMS]
+        H[Receive requested stock]
+        I[Monitor departmental stock]
+        J{At or below replenishment threshold?}
+        F --> H
+        H --> I
+        I --> J
+    end
+
+    subgraph HMS["Hospital management system"]
+        K[Display departmental stock information]
+    end
+
+    subgraph PatientCare["Patient care"]
+        L[Use consumable in patient care]
+        M[Discard after use under hospital procedure]
+        L --> M
+    end
+
+    B --> C --> D
+    E --> F
+    F --> G
+    G --> H
+    I --> K --> J
+    J -->|Yes - request replenishment| F
+    J -->|No - continue use| L
