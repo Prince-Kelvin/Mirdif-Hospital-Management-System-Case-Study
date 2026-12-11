@@ -59,6 +59,7 @@ flowchart LR
         R4[Review previous clinical remarks and care updates]
         R5[Add examination findings, treatment and remarks]
         R6[HMS records the name of the person who made each update]
+        R7[Save update and make it visible to authorised medical officers without approval]
     end
 
     subgraph DoctorDischarge["Doctor"]
@@ -139,8 +140,8 @@ flowchart LR
     U -->|Yes| O --> V --> W --> Z
     U -->|No, and patient is stable| X --> Y
     P --> Z
-    R1 --> R2 --> R3 --> R4 --> R5 --> R6
-    R6 --> R3
+    R1 --> R2 --> R3 --> R4 --> R5 --> R6 --> R7
+    R7 --> R3
     Z --> R1
     Z --> DC1
     DC1 --> DC2 --> DC3
