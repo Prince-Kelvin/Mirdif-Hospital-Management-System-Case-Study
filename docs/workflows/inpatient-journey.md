@@ -20,9 +20,7 @@ The same broad doctor-led assessment and specialist placement considerations may
 
 ### Bed turnover after a patient leaves
 
-Each department has a defined bed capacity. When a patient leaves a bed through discharge, referral/transfer to another hospital, or death, the bed does **not** immediately become available for another patient. It is placed on hold for approximately 24 hours while housekeeping cleans and prepares it, including changing the sheets. Once housekeeping has completed the preparation, the bed status is updated in the Hospital Management System to **Vacant**, making it available for a new patient. The approximate 24-hour hold is not itself the trigger for vacancy; completion of housekeeping and the subsequent status update are.
-
-The account does not yet identify which staff role performs the final bed-status update, so the workflow leaves that responsibility unassigned.
+Each department has a defined bed capacity. When a patient leaves a bed through discharge, referral/transfer to another hospital, or death, the bed does **not** immediately become available for another patient. It is placed on hold for approximately 24 hours while housekeeping cleans and prepares it, including changing the sheets. Once preparation is complete, the **Housekeeping Manager** updates the bed record in the Hospital Management System. The **Ward Nurse/Matron** validates the update, and the **Medical Records Team** is notified. Following the validation, the bed status is updated to **Vacant**, making it available for a new patient. The approximate 24-hour hold is not itself the trigger for vacancy; completion of housekeeping, the manager's update and the ward nursing validation are the relevant steps.
 
 ## Reconstructed swimlane-style workflow
 
@@ -90,17 +88,27 @@ flowchart LR
         AA --> AB
     end
 
-    subgraph Housekeeping["Housekeeping"] 
+    subgraph Housekeeping["Housekeeping / Housekeeping Manager"]
         AC[Bed placed on hold for approximately 24 hours]
         AD[Clean bed, change sheets and prepare for next patient]
         AE[Housekeeping completes bed preparation]
-        AC --> AD --> AE
+        AH[Housekeeping Manager updates bed record in HMS]
+        AC --> AD --> AE --> AH
     end
 
-    subgraph BedStatus["Hospital Management System – bed status"] 
+    subgraph WardNursing["Ward Nurse / Matron"]
+        AI[Validate the bed-status update]
+    end
+
+    subgraph BedStatus["Hospital Management System – bed status"]
         AF[Bed remains unavailable during housekeeping]
-        AG[Update bed status to vacant after housekeeping completes]
-        AF --> AG
+        AG[Update bed status to Vacant after validation]
+        AJ[Notify Medical Records Team]
+        AF --> AG --> AJ
+    end
+
+    subgraph RecordsNotification["Medical Records Team"]
+        AK[Receive notification of bed-status update]
     end
 
     A --> B --> D
@@ -118,7 +126,8 @@ flowchart LR
     Z -->|When inpatient stay ends| AA
     AB --> AC
     AC --> AF
-    AE --> AG
+    AH --> AI --> AG
+    AJ --> AK
 ```
 
 The Medical Records Team lane reflects the confirmed responsibility for collecting patient information and creating or updating the initial inpatient record. The emergency arrival, ambulance handover, concurrent attention and information capture, stabilisation, doctor-led specialist selection, internal bed check and referral of a stable patient to another hospital when the required department lacks capacity reflect the contributor's account. The diagram does not prescribe clinical decisions, transfer protocols, discharge criteria, clinical documentation fields, user permissions or technical security controls that have not been verified. Other lanes describe functional responsibilities rather than unverified staff job titles.
@@ -138,6 +147,8 @@ The Medical Records Team lane reflects the confirmed responsibility for collecti
 - Each department has a defined bed capacity.
 - When a patient leaves through discharge, referral/transfer or death, the bed is placed on hold for approximately 24 hours for housekeeping.
 - Housekeeping cleans and prepares the bed, including changing the sheets.
-- Only after housekeeping completes the preparation is the bed status updated to Vacant in the Hospital Management System.
-- The workflow includes the bed-turnover stage; the staff role responsible for the final bed-status update has not yet been confirmed.
+- After preparation, the Housekeeping Manager updates the bed record in the Hospital Management System.
+- The Ward Nurse/Matron validates the bed-status update.
+- The Medical Records Team receives notification of the update.
+- Following validation, the bed is updated to Vacant and becomes available for another patient.
 - The patient journey ends through discharge or, where applicable, transfer of care to another hospital.
