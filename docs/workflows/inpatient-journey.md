@@ -13,7 +13,7 @@ flowchart LR
         A[Patient admitted]
     end
 
-    subgraph AdmissionRecords["Admission and records function"]
+    subgraph MedicalRecords["Medical Records Team"]
         B[Collect patient information]
         C[Create or update digital patient record]
         D[Record ward or department assignment]
@@ -49,7 +49,7 @@ flowchart LR
     F -->|When inpatient stay ends| K
 ```
 
-The lanes describe functional responsibilities rather than verified staff job titles. The diagram shows the information and coordination flow at a high level; it does not prescribe clinical decisions, discharge criteria, clinical documentation fields, user permissions or technical security controls that have not been verified.
+The Medical Records Team lane reflects the confirmed responsibility for collecting patient information and creating or updating the initial inpatient record. Other lanes describe the functional responsibilities represented in the reconstructed workflow; they do not imply unverified staff job titles. The diagram shows the information and coordination flow at a high level; it does not prescribe clinical decisions, discharge criteria, clinical documentation fields, user permissions or technical security controls that have not been verified.
 
 ## Information and workflow considerations
 - Patient information is captured and maintained in a digital record.
