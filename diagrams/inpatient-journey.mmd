@@ -62,6 +62,22 @@ flowchart LR
         R7[Save update and make it visible to authorised medical officers without approval]
     end
 
+    subgraph TreatmentUpdate["Doctor / medical officer"]
+        TU1[Change patient's medication, treatment or care instruction]
+        TU2[Save updated instruction in patient record]
+    end
+
+    subgraph TreatmentNotifications["Hospital Management System and email"]
+        TU3[Send notification to Nursing Team through HMS]
+        TU4[Send notification to general Nursing Team email]
+        TU5[Show assigned-patient notification when nurse logs in]
+    end
+
+    subgraph NursingAction["Nursing Team"]
+        TU6[Review the updated instruction]
+        TU7[Implement the change promptly]
+    end
+
     subgraph DoctorDischarge["Doctor"]
         DC1[Review patient and confirm readiness for discharge]
         DC2[Update patient record with discharge readiness]
@@ -142,6 +158,9 @@ flowchart LR
     P --> Z
     R1 --> R2 --> R3 --> R4 --> R5 --> R6 --> R7
     R7 --> R3
+    R5 --> TU1
+    TU1 --> TU2 --> TU3 --> TU5 --> TU6 --> TU7
+    TU2 --> TU4 --> TU6
     Z --> R1
     Z --> DC1
     DC1 --> DC2 --> DC3
