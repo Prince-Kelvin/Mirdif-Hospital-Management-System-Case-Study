@@ -55,8 +55,37 @@ flowchart LR
         Z[Authorised staff review and update patient information]
     end
 
-    subgraph Discharge["Discharge / patient exit"] 
-        AA[Patient leaves through discharge, transfer or death]
+    subgraph DoctorDischarge["Doctor"]
+        DC1[Review patient and confirm readiness for discharge]
+        DC2[Update patient record with discharge readiness]
+    end
+
+    subgraph Notifications["Hospital Management System"]
+        DC3[Notify Medical Records Team]
+        DC4[Notify Nursing Team]
+        DC5[Send patient record and billing details to Billing]
+    end
+
+    subgraph Billing["Billing Department"]
+        DC6[Verify payment status and insurance coverage]
+        DC7{Patient using health insurance?}
+        DC8[Bill health insurance provider]
+        DC9[Receive insurer claim acceptance]
+        DC10[Send bill to patient's room]
+    end
+
+    subgraph Accounts["Accounts Department"]
+        DC11[Patient representative pays bill]
+        DC12[Issue payment receipt]
+    end
+
+    subgraph NursingClearance["Nursing Team"]
+        DC13[Receive payment receipt]
+        DC14[Update patient record with payment confirmation]
+    end
+
+    subgraph Discharge["Discharge / patient exit"]
+        AA[Patient is cleared and leaves hospital]
         AB[Patient bed is released for turnover]
         AA --> AB
     end
@@ -96,7 +125,14 @@ flowchart LR
     U -->|Yes| O --> V --> W --> Z
     U -->|No, and patient is stable| X --> Y
     P --> Z
-    Z -->|When inpatient stay ends| AA
+    Z --> DC1
+    DC1 --> DC2 --> DC3
+    DC2 --> DC4
+    DC2 --> DC5 --> DC6 --> DC7
+    DC7 -->|Yes| DC8 --> DC9 --> AA
+    DC7 -->|No, direct payment| DC10 --> DC11 --> DC12 --> DC13 --> DC14 --> AA
+    DC3 --> DC5
+    DC4 --> DC13
     AB --> AC
     AC --> AF
     AH --> AI --> AG
