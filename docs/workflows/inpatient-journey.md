@@ -33,7 +33,7 @@ When a doctor changes a patient's medication, treatment or care instructions, th
 - **HMS notification:** Nurses receive notifications when they log in. The notification view identifies changes relating to patients they are handling.
 - **Email notification:** A notification is also sent to the general Nursing Team email address, indicating that the patient's medication or treatment has been changed or updated.
 
-The Nursing Team is expected to review the updated instruction and implement the change promptly. This notification process helps ensure that changes made by a doctor are communicated to the nurses responsible for carrying them out.
+The Nursing Team is expected to review the updated instruction and implement the change promptly. After the new treatment has been carried out, the **Nurse-in-Charge** updates the patient's record. The update documents that the previous treatment has been discontinued on the doctor's recommendation and records the details of the new treatment as performed by the nurse. This provides a record of both the treatment change and its implementation.
 
 ### Discharge and financial clearance
 
@@ -128,9 +128,11 @@ flowchart LR
         TU5[Show assigned-patient notification when nurse logs in]
     end
 
-    subgraph NursingAction["Nursing Team"]
+    subgraph NursingAction["Nursing Team / Nurse-in-Charge"]
         TU6[Review the updated instruction]
         TU7[Implement the change promptly]
+        TU8[Nurse-in-Charge updates the patient record]
+        TU9[Document discontinuation of previous treatment on doctor's recommendation and record new treatment as administered]
     end
 
     subgraph DoctorDischarge["Doctor"]
@@ -216,6 +218,7 @@ flowchart LR
     R5 --> TU1
     TU1 --> TU2 --> TU3 --> TU5 --> TU6 --> TU7
     TU2 --> TU4 --> TU6
+    TU7 --> TU8 --> TU9
     Z --> R1
     Z --> DC1
     DC1 --> DC2 --> DC3
@@ -255,6 +258,7 @@ The Medical Records Team lane reflects the confirmed responsibility for collecti
 - Saved remarks and updates become visible to other authorised medical officers immediately, without a separate approval step; the update identifies the person who entered it.
 - When a doctor changes a patient's medication, treatment or care instructions, the Nursing Team receives notifications through the HMS and the general Nursing Team email address.
 - Nurses see HMS notifications for patients they are handling when they log in, and are expected to review and promptly implement the updated instruction.
+- After the new treatment is carried out, the Nurse-in-Charge updates the patient's record, documenting that the previous treatment was discontinued on the doctor's recommendation and recording the details of the new treatment as performed by the nurse.
 - Each department has a defined bed capacity.
 - When a patient leaves through discharge, referral/transfer or death, the bed is placed on hold for approximately 24 hours for housekeeping.
 - Housekeeping cleans and prepares the bed, including changing the sheets.
