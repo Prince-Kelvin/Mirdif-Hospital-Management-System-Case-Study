@@ -70,7 +70,10 @@ flowchart LR
         DC6[Verify payment status and insurance coverage]
         DC7{Patient using health insurance?}
         DC8[Bill health insurance provider]
-        DC9[Receive insurer claim acceptance]
+        DC9[Confirm insurer accepts the bill / claim]
+        DC15[Update patient record with insurance coverage confirmation]
+        DC16[Notify Nursing Team of insurance clearance]
+        DC17[Notify Medical Records Team of insurance clearance]
         DC10[Send bill to patient's room]
     end
 
@@ -129,7 +132,9 @@ flowchart LR
     DC1 --> DC2 --> DC3
     DC2 --> DC4
     DC2 --> DC5 --> DC6 --> DC7
-    DC7 -->|Yes| DC8 --> DC9 --> AA
+    DC7 -->|Yes| DC8 --> DC9 --> DC15
+    DC15 --> DC16 --> AA
+    DC15 --> DC17 --> AA
     DC7 -->|No, direct payment| DC10 --> DC11 --> DC12 --> DC13 --> DC14 --> AA
     DC3 --> DC5
     DC4 --> DC13
