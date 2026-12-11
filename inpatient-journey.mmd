@@ -1,0 +1,11 @@
+flowchart TD
+    A[Patient admitted] --> B[Patient information collected]
+    B --> C[Patient record created or updated]
+    C --> D[Patient assigned to department or ward]
+    D --> E[Responsible doctor assigned]
+    E --> F[Inpatient care and ongoing record updates]
+    F --> G[Doctor reviews latest available patient information]
+    G --> H{Further care required?}
+    H -- Yes --> F
+    H -- No --> I[Discharge process]
+    I --> J[Inpatient episode completed]
