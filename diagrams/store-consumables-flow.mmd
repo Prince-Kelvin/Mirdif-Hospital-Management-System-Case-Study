@@ -1,0 +1,12 @@
+flowchart TD
+    A[Clinical stakeholders evaluate options] --> B[Approved consumable brands identified]
+    B --> C[Procurement places order]
+    C --> D[Central store receives items]
+    D --> E[Items stocked and recorded]
+    E --> F[Department submits system request]
+    F --> G[Store fulfils request]
+    G --> H[Department receives and monitors stock]
+    H --> I{At or below replenishment threshold?}
+    I -- Yes --> F
+    I -- No --> J[Consumable used in patient care]
+    J --> K[Item discarded under hospital procedure]
