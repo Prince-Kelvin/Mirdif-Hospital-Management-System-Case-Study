@@ -26,6 +26,15 @@ At the patient's bedside, the doctor can retrieve the patient's record using the
 
 The attending doctor reviews the existing notes before carrying out an examination and adding further findings or treatment information. When a doctor, nurse or other authorised staff member saves a remark or update, it becomes visible to other authorised medical officers immediately; it does not require prior review or approval by the Medical Records Team or another approver. The update is associated with the name of the person who entered it. This creates continuity between successive care providers: the next doctor can see what has already been done and continue care with the benefit of the recorded history, rather than relying only on verbal handover or treating without that context.
 
+### Changes to medication, treatment and care instructions
+
+When a doctor changes a patient's medication, treatment or care instructions, the Nursing Team is automatically notified through two channels:
+
+- **HMS notification:** Nurses receive notifications when they log in. The notification view identifies changes relating to patients they are handling.
+- **Email notification:** A notification is also sent to the general Nursing Team email address, indicating that the patient's medication or treatment has been changed or updated.
+
+The Nursing Team is expected to review the updated instruction and implement the change promptly. This notification process helps ensure that changes made by a doctor are communicated to the nurses responsible for carrying them out.
+
 ### Discharge and financial clearance
 
 The discharge process begins when the doctor reviews the patient, confirms that the patient is ready to leave, and updates the patient's record. The Medical Records Team and Nursing Team receive notifications that the patient is ready for discharge. The patient's record and billing details are then sent to the Billing Department for payment verification and clearance.
@@ -108,6 +117,22 @@ flowchart LR
         R7[Save update and make it visible to authorised medical officers without approval]
     end
 
+    subgraph TreatmentUpdate["Doctor / medical officer"]
+        TU1[Change patient's medication, treatment or care instruction]
+        TU2[Save updated instruction in patient record]
+    end
+
+    subgraph TreatmentNotifications["Hospital Management System and email"]
+        TU3[Send notification to Nursing Team through HMS]
+        TU4[Send notification to general Nursing Team email]
+        TU5[Show assigned-patient notification when nurse logs in]
+    end
+
+    subgraph NursingAction["Nursing Team"]
+        TU6[Review the updated instruction]
+        TU7[Implement the change promptly]
+    end
+
     subgraph DoctorDischarge["Doctor"]
         DC1[Review patient and confirm readiness for discharge]
         DC2[Update patient record with discharge readiness]
@@ -188,6 +213,9 @@ flowchart LR
     P --> Z
     R1 --> R2 --> R3 --> R4 --> R5 --> R6 --> R7
     R7 --> R3
+    R5 --> TU1
+    TU1 --> TU2 --> TU3 --> TU5 --> TU6 --> TU7
+    TU2 --> TU4 --> TU6
     Z --> R1
     Z --> DC1
     DC1 --> DC2 --> DC3
@@ -225,6 +253,8 @@ The Medical Records Team lane reflects the confirmed responsibility for collecti
 - The record displays previous remarks and care updates entered by doctors, nurses and other staff, with the name of the person who made each update.
 - Doctors review previous notes before adding examination findings, treatment and further remarks, supporting continuity of care between successive providers.
 - Saved remarks and updates become visible to other authorised medical officers immediately, without a separate approval step; the update identifies the person who entered it.
+- When a doctor changes a patient's medication, treatment or care instructions, the Nursing Team receives notifications through the HMS and the general Nursing Team email address.
+- Nurses see HMS notifications for patients they are handling when they log in, and are expected to review and promptly implement the updated instruction.
 - Each department has a defined bed capacity.
 - When a patient leaves through discharge, referral/transfer or death, the bed is placed on hold for approximately 24 hours for housekeeping.
 - Housekeeping cleans and prepares the bed, including changing the sheets.
