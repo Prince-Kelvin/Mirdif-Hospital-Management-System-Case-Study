@@ -1,11 +1,39 @@
-flowchart TD
-    A[Patient admitted] --> B[Patient information collected]
-    B --> C[Patient record created or updated]
-    C --> D[Patient assigned to department or ward]
-    D --> E[Responsible doctor assigned]
-    E --> F[Inpatient care and ongoing record updates]
-    F --> G[Doctor reviews latest available patient information]
-    G --> H{Further care required?}
-    H -- Yes --> F
-    H -- No --> I[Discharge process]
-    I --> J[Inpatient episode completed]
+flowchart LR
+    subgraph Patient
+        A[Patient admitted]
+    end
+
+    subgraph AdmissionRecords["Admission and records function"]
+        B[Collect patient information]
+        C[Create or update digital patient record]
+        D[Record ward or department assignment]
+        B --> C --> D
+    end
+
+    subgraph WardDepartment["Ward or department"]
+        E[Receive patient assignment]
+        F[Provide inpatient care]
+        G[Update patient information during stay]
+        E --> F --> G
+    end
+
+    subgraph ResponsibleDoctor["Responsible doctor"]
+        H[Assign responsible doctor]
+        I[Review latest available patient information during ward rounds]
+    end
+
+    subgraph HMS["Hospital management system"]
+        J[Make updated patient information available to authorised staff]
+    end
+
+    subgraph Discharge
+        K[Discharge process]
+        L[Inpatient episode completed]
+        K --> L
+    end
+
+    A --> B
+    D --> E
+    E --> H --> F
+    G --> J --> I --> F
+    F -->|When inpatient stay ends| K
