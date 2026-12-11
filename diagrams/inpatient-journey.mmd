@@ -73,9 +73,11 @@ flowchart LR
         TU5[Show assigned-patient notification when nurse logs in]
     end
 
-    subgraph NursingAction["Nursing Team"]
+    subgraph NursingAction["Nursing Team / Nurse-in-Charge"]
         TU6[Review the updated instruction]
         TU7[Implement the change promptly]
+        TU8[Nurse-in-Charge updates the patient record]
+        TU9[Document discontinuation of previous treatment on doctor's recommendation and record new treatment as administered]
     end
 
     subgraph DoctorDischarge["Doctor"]
@@ -161,6 +163,7 @@ flowchart LR
     R5 --> TU1
     TU1 --> TU2 --> TU3 --> TU5 --> TU6 --> TU7
     TU2 --> TU4 --> TU6
+    TU7 --> TU8 --> TU9
     Z --> R1
     Z --> DC1
     DC1 --> DC2 --> DC3
