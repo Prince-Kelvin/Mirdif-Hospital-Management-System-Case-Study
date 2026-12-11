@@ -24,7 +24,7 @@ The discharge process begins when the doctor reviews the patient, confirms that 
 
 The Billing Department follows one of two routes:
 
-- **Health insurance:** Billing verifies the patient's insurance arrangements, submits the bill/claim to the health insurance provider, and proceeds when the insurer accepts the claim. The patient is then cleared to leave.
+- **Health insurance:** Billing verifies the patient's insurance arrangements and confirms with the insurer that the bill is covered. Once the insurer accepts the bill/claim, the Billing Department updates the patient's record with the confirmation. The Hospital Management System then notifies both the Nursing Team and the Medical Records Team, giving them the same timely status update. The patient is cleared to leave.
 - **Direct payment:** Billing sends the bill to the patient's room. The patient's parent, guardian, caregiver or other responsible representative makes payment at the Accounts Department. The representative returns with the receipt and presents it to the Nursing Team. The payment confirmation is then updated on the patient's record, after which the patient is cleared to leave.
 
 This separates clinical discharge readiness, which is confirmed by the doctor, from financial clearance, which is handled through Billing and either the insurer or Accounts Department. The process description does not specify any additional discharge authorisation, insurer settlement timing, or the exact system integration between Billing, Accounts and the patient record.
@@ -108,7 +108,10 @@ flowchart LR
         DC6[Verify payment status and insurance coverage]
         DC7{Patient using health insurance?}
         DC8[Bill health insurance provider]
-        DC9[Receive insurer claim acceptance]
+        DC9[Confirm insurer accepts the bill / claim]
+        DC15[Update patient record with insurance coverage confirmation]
+        DC16[Notify Nursing Team of insurance clearance]
+        DC17[Notify Medical Records Team of insurance clearance]
         DC10[Send bill to patient's room]
     end
 
@@ -167,7 +170,9 @@ flowchart LR
     DC1 --> DC2 --> DC3
     DC2 --> DC4
     DC2 --> DC5 --> DC6 --> DC7
-    DC7 -->|Yes| DC8 --> DC9 --> AA
+    DC7 -->|Yes| DC8 --> DC9 --> DC15
+    DC15 --> DC16 --> AA
+    DC15 --> DC17 --> AA
     DC7 -->|No, direct payment| DC10 --> DC11 --> DC12 --> DC13 --> DC14 --> AA
     DC3 --> DC5
     DC4 --> DC13
@@ -202,7 +207,7 @@ The Medical Records Team lane reflects the confirmed responsibility for collecti
 - The Medical Records Team and Nursing Team receive discharge-readiness notifications.
 - The patient's record and billing details are sent to the Billing Department.
 - Billing verifies payment status and whether the patient is covered by health insurance.
-- For insured patients, Billing submits the bill/claim to the insurer; insurer claim acceptance is the stated clearance point.
+- For insured patients, Billing confirms coverage and claim acceptance with the insurer, then updates the patient's record; the Hospital Management System notifies both the Nursing Team and Medical Records Team of the insurance-clearance update.
 - For direct payment, Billing sends the bill to the patient's room; a parent, guardian, caregiver or other responsible representative pays at the Accounts Department.
 - The representative returns the receipt to the Nursing Team, which updates payment confirmation on the patient's record.
 - The patient leaves after the applicable financial clearance route is completed.
