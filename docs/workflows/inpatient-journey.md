@@ -18,6 +18,14 @@ This reflects the hospital's capacity constraints and the role of proximity in i
 
 The same broad doctor-led assessment and specialist placement considerations may apply to non-emergency inpatients following consultation. The patient's digital record is made available to authorised staff for ongoing care and ward rounds.
 
+### Accessing and updating inpatient medical records
+
+Medical officers employed by the hospital have access to the HMS. When a doctor logs in, the system shows the patients assigned to that doctor; doctors use this assignment information to know which patients they are expected to attend to.
+
+At the patient's bedside, the doctor can retrieve the patient's record using the patient's name or bed number. The record displays previous care remarks and updates entered by the doctors, nurses or other staff who attended to the patient. Each update identifies the person who entered it. For example, a doctor's note may record medication administered or treatment given and show the doctor's name as the updater.
+
+The attending doctor reviews the existing notes before carrying out an examination and adding further findings or treatment information. This creates continuity between successive care providers: the next doctor can see what has already been done and continue care with the benefit of the recorded history, rather than relying only on verbal handover or treating without that context.
+
 ### Discharge and financial clearance
 
 The discharge process begins when the doctor reviews the patient, confirms that the patient is ready to leave, and updates the patient's record. The Medical Records Team and Nursing Team receive notifications that the patient is ready for discharge. The patient's record and billing details are then sent to the Billing Department for payment verification and clearance.
@@ -91,6 +99,12 @@ flowchart LR
 
     subgraph RecordsAccess["Patient record access"]
         Z[Authorised staff review and update patient information]
+        R1[Doctor logs in and views patients assigned to them]
+        R2[Identify patient by name or bed number]
+        R3[Open patient's digital record]
+        R4[Review previous clinical remarks and care updates]
+        R5[Add examination findings, treatment and remarks]
+        R6[HMS records the name of the person who made each update]
     end
 
     subgraph DoctorDischarge["Doctor"]
@@ -171,6 +185,9 @@ flowchart LR
     U -->|Yes| O --> V --> W --> Z
     U -->|No, and patient is stable| X --> Y
     P --> Z
+    R1 --> R2 --> R3 --> R4 --> R5 --> R6
+    R6 --> R3
+    Z --> R1
     Z --> DC1
     DC1 --> DC2 --> DC3
     DC2 --> DC4
@@ -202,7 +219,10 @@ The Medical Records Team lane reflects the confirmed responsibility for collecti
 - Bed availability in the selected department is considered before internal assignment or transfer.
 - If the required specialist department has no capacity and the patient is stable, the patient may be referred to another hospital for further care.
 - Non-emergency walk-in or referred admissions are automatically assigned to the General Ward, with bed allocation informed by occupied and available bed counts.
-- Updated patient information is made available to authorised staff for ongoing care and ward rounds.
+- Medical officers employed by the hospital have access to the HMS and can view the patients assigned to them.
+- Doctors can retrieve a patient's record using the patient's name or bed number.
+- The record displays previous remarks and care updates entered by doctors, nurses and other staff, with the name of the person who made each update.
+- Doctors review previous notes before adding examination findings, treatment and further remarks, supporting continuity of care between successive providers.
 - Each department has a defined bed capacity.
 - When a patient leaves through discharge, referral/transfer or death, the bed is placed on hold for approximately 24 hours for housekeeping.
 - Housekeeping cleans and prepares the bed, including changing the sheets.
