@@ -55,10 +55,23 @@ flowchart LR
         Z[Authorised staff review and update patient information]
     end
 
-    subgraph Discharge
-        AA[Discharge process]
-        AB[Inpatient episode completed]
+    subgraph Discharge["Discharge / patient exit"] 
+        AA[Patient leaves through discharge, transfer or death]
+        AB[Patient bed is released for turnover]
         AA --> AB
+    end
+
+    subgraph Housekeeping["Housekeeping"] 
+        AC[Bed placed on hold for approximately 24 hours]
+        AD[Clean bed, change sheets and prepare for next patient]
+        AE[Housekeeping completes bed preparation]
+        AC --> AD --> AE
+    end
+
+    subgraph BedStatus["Hospital Management System – bed status"] 
+        AF[Bed remains unavailable during housekeeping]
+        AG[Update bed status to vacant after housekeeping completes]
+        AF --> AG
     end
 
     A --> B --> D
@@ -74,3 +87,6 @@ flowchart LR
     U -->|No, and patient is stable| X --> Y
     P --> Z
     Z -->|When inpatient stay ends| AA
+    AB --> AC
+    AC --> AF
+    AE --> AG
