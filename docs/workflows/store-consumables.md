@@ -4,37 +4,71 @@
 
 ## Process narrative
 1. Relevant clinical stakeholders evaluate consumable options and vendors.
-2. The hospital approves suitable consumable brands for use.
-3. Procurement orders approved consumables.
-4. The central store receives and stocks the items.
-5. Hospital departments submit consumable requests through the system.
-6. The system provides visibility of stock quantities held by individual departments.
-7. Replenishment thresholds help departments identify when another request is due.
-8. Consumables are used in patient care and ultimately discarded according to hospital procedures.
+2. Suitable consumable brands are identified as approved for use.
+3. Procurement orders the approved consumables.
+4. The central store receives, stocks and records the items.
+5. Hospital departments submit consumable requests through the Hospital Management System (HMS).
+6. The central store fulfils departmental requests.
+7. Departments receive requested stock and monitor their stock information through the system.
+8. Replenishment thresholds help departments identify when another request may be needed.
+9. Consumables are used in patient care and ultimately discarded under hospital procedures.
 
-## Reconstructed workflow
+## Reconstructed swimlane-style workflow
 
 ```mermaid
-flowchart TD
-    A[Clinical stakeholders evaluate options] --> B[Approved consumable brands identified]
-    B --> C[Procurement places order]
-    C --> D[Central store receives items]
-    D --> E[Items stocked and recorded]
-    E --> F[Department submits system request]
-    F --> G[Store fulfils request]
-    G --> H[Department receives and monitors stock]
-    H --> I{At or below replenishment threshold?}
-    I -- Yes --> F
-    I -- No --> J[Consumable used in patient care]
-    J --> K[Item discarded under hospital procedure]
+flowchart LR
+    subgraph ClinicalStakeholders["Clinical stakeholders"]
+        A[Evaluate consumable options and vendors]
+        B[Identify approved consumable brands]
+        A --> B
+    end
+
+    subgraph Procurement
+        C[Order approved consumables]
+    end
+
+    subgraph CentralStore["Central store"]
+        D[Receive consumables]
+        E[Stock and record items]
+        G[Fulfil departmental request]
+        D --> E
+    end
+
+    subgraph Departments["Hospital departments"]
+        F[Submit request through the HMS]
+        H[Receive requested stock]
+        I[Monitor departmental stock]
+        J{At or below replenishment threshold?}
+        F --> H
+        H --> I
+        I --> J
+    end
+
+    subgraph HMS["Hospital management system"]
+        K[Display departmental stock information]
+    end
+
+    subgraph PatientCare["Patient care"]
+        L[Use consumable in patient care]
+        M[Discard after use under hospital procedure]
+        L --> M
+    end
+
+    B --> C --> D
+    E --> F
+    F --> G
+    G --> H
+    I --> K --> J
+    J -->|Yes - request replenishment| F
+    J -->|No - continue use| L
 ```
 
-## Key business concepts
-- Approved consumable brands.
-- Central-store stock.
-- Departmental stock visibility.
-- Departmental requests.
-- Replenishment threshold.
-- Movement from central store to department and use.
+The lanes represent functional teams or systems, not confirmed individual job titles. The diagram does not specify approval authorities for departmental requests, stock valuation methods, batch/lot tracking, expiry controls, integrations or exact transaction statuses because those details have not been confirmed.
 
-The diagram does not specify approval authorities, stock valuation methods, batch/lot tracking, expiry controls, integrations or exact transaction statuses because those details have not been confirmed.
+## Key business concepts
+- Clinical evaluation and approved consumable brands.
+- Procurement and central-store receipt.
+- Departmental requests through the HMS.
+- Departmental stock visibility.
+- Replenishment thresholds.
+- Movement from central store to department and use.
