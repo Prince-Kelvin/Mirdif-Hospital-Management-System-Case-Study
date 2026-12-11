@@ -24,7 +24,7 @@ Medical officers employed by the hospital have access to the HMS. When a doctor 
 
 At the patient's bedside, the doctor can retrieve the patient's record using the patient's name or bed number. The record displays previous care remarks and updates entered by the doctors, nurses or other staff who attended to the patient. Each update identifies the person who entered it. For example, a doctor's note may record medication administered or treatment given and show the doctor's name as the updater.
 
-The attending doctor reviews the existing notes before carrying out an examination and adding further findings or treatment information. This creates continuity between successive care providers: the next doctor can see what has already been done and continue care with the benefit of the recorded history, rather than relying only on verbal handover or treating without that context.
+The attending doctor reviews the existing notes before carrying out an examination and adding further findings or treatment information. When a doctor, nurse or other authorised staff member saves a remark or update, it becomes visible to other authorised medical officers immediately; it does not require prior review or approval by the Medical Records Team or another approver. The update is associated with the name of the person who entered it. This creates continuity between successive care providers: the next doctor can see what has already been done and continue care with the benefit of the recorded history, rather than relying only on verbal handover or treating without that context.
 
 ### Discharge and financial clearance
 
@@ -105,6 +105,7 @@ flowchart LR
         R4[Review previous clinical remarks and care updates]
         R5[Add examination findings, treatment and remarks]
         R6[HMS records the name of the person who made each update]
+        R7[Save update and make it visible to authorised medical officers without approval]
     end
 
     subgraph DoctorDischarge["Doctor"]
@@ -185,8 +186,8 @@ flowchart LR
     U -->|Yes| O --> V --> W --> Z
     U -->|No, and patient is stable| X --> Y
     P --> Z
-    R1 --> R2 --> R3 --> R4 --> R5 --> R6
-    R6 --> R3
+    R1 --> R2 --> R3 --> R4 --> R5 --> R6 --> R7
+    R7 --> R3
     Z --> R1
     Z --> DC1
     DC1 --> DC2 --> DC3
@@ -223,6 +224,7 @@ The Medical Records Team lane reflects the confirmed responsibility for collecti
 - Doctors can retrieve a patient's record using the patient's name or bed number.
 - The record displays previous remarks and care updates entered by doctors, nurses and other staff, with the name of the person who made each update.
 - Doctors review previous notes before adding examination findings, treatment and further remarks, supporting continuity of care between successive providers.
+- Saved remarks and updates become visible to other authorised medical officers immediately, without a separate approval step; the update identifies the person who entered it.
 - Each department has a defined bed capacity.
 - When a patient leaves through discharge, referral/transfer or death, the bed is placed on hold for approximately 24 hours for housekeeping.
 - Housekeeping cleans and prepares the bed, including changing the sheets.
