@@ -61,17 +61,27 @@ flowchart LR
         AA --> AB
     end
 
-    subgraph Housekeeping["Housekeeping"] 
+    subgraph Housekeeping["Housekeeping / Housekeeping Manager"]
         AC[Bed placed on hold for approximately 24 hours]
         AD[Clean bed, change sheets and prepare for next patient]
         AE[Housekeeping completes bed preparation]
-        AC --> AD --> AE
+        AH[Housekeeping Manager updates bed record in HMS]
+        AC --> AD --> AE --> AH
     end
 
-    subgraph BedStatus["Hospital Management System – bed status"] 
+    subgraph WardNursing["Ward Nurse / Matron"]
+        AI[Validate the bed-status update]
+    end
+
+    subgraph BedStatus["Hospital Management System – bed status"]
         AF[Bed remains unavailable during housekeeping]
-        AG[Update bed status to vacant after housekeeping completes]
-        AF --> AG
+        AG[Update bed status to Vacant after validation]
+        AJ[Notify Medical Records Team]
+        AF --> AG --> AJ
+    end
+
+    subgraph RecordsNotification["Medical Records Team"]
+        AK[Receive notification of bed-status update]
     end
 
     A --> B --> D
@@ -89,4 +99,5 @@ flowchart LR
     Z -->|When inpatient stay ends| AA
     AB --> AC
     AC --> AF
-    AE --> AG
+    AH --> AI --> AG
+    AJ --> AK
