@@ -53,6 +53,12 @@ flowchart LR
 
     subgraph RecordsAccess["Patient record access"]
         Z[Authorised staff review and update patient information]
+        R1[Doctor logs in and views patients assigned to them]
+        R2[Identify patient by name or bed number]
+        R3[Open patient's digital record]
+        R4[Review previous clinical remarks and care updates]
+        R5[Add examination findings, treatment and remarks]
+        R6[HMS records the name of the person who made each update]
     end
 
     subgraph DoctorDischarge["Doctor"]
@@ -133,6 +139,9 @@ flowchart LR
     U -->|Yes| O --> V --> W --> Z
     U -->|No, and patient is stable| X --> Y
     P --> Z
+    R1 --> R2 --> R3 --> R4 --> R5 --> R6
+    R6 --> R3
+    Z --> R1
     Z --> DC1
     DC1 --> DC2 --> DC3
     DC2 --> DC4
