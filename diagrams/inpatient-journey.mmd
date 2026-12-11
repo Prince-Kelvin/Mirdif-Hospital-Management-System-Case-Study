@@ -1,32 +1,32 @@
 flowchart LR
     subgraph Arrival["Patient arrival"]
-        A[Patient arrives at hospital]
-        B[Ambulance service transports emergency patient]
+        A[Emergency occurs within nearby catchment]
+        B[Ambulance service transports patient to nearby hospital]
         C[Walk-in or referred non-emergency patient]
     end
 
-    subgraph EmergencyRoom["Emergency Room"]
-        D[Patient is taken directly to ER]
-        E[Receive patient and begin immediate attention]
-        F[Provide emergency treatment]
+    subgraph ER["Emergency Room"]
+        D[Patient taken directly to ER]
+        E[ER team receives patient and begins immediate attention]
+        F[Provide emergency treatment and stabilise patient]
     end
 
-    subgraph MedicalRecords["Medical Records Team"]
+    subgraph Records["Medical Records Team"]
         G[Obtain available patient details from ambulance team]
         H[Create or update digital patient record]
     end
 
     subgraph Nurse["Nurse"]
         I[Receive patient and support immediate care]
-        J[Provide ongoing nursing care]
+        J[Provide nursing care]
     end
 
     subgraph HMS["Hospital Management System"]
-        K[Record or assign emergency admission to ER]
+        K[Record emergency admission to ER]
         L[Check General Ward bed availability]
         M[Automatically assign non-emergency admission to General Ward]
-        N[Check bed availability in appropriate specialist department]
-        O[Record or support specialist-department assignment]
+        N[Check bed availability in doctor-selected specialist department]
+        O[Record or support internal department assignment]
         P[Make updated patient information available to authorised staff]
     end
 
@@ -36,31 +36,41 @@ flowchart LR
     end
 
     subgraph Doctor["Doctor / medical professional"]
-        S[Assess patient after initial attention or consultation]
-        T[Determine appropriate care department]
-        U[Review latest available patient information]
+        S[Assess patient after emergency treatment or consultation]
+        T[Determine appropriate specialist department]
+        U{Bed available in that department?}
     end
 
     subgraph Specialist["Specialist department"]
-        V[Receive patient after department assignment]
+        V[Receive patient within hospital]
         W[Provide specialist care]
     end
 
+    subgraph External["External hospital"]
+        X[Refer stable patient to another hospital]
+        Y[Receiving hospital takes over further care]
+    end
+
+    subgraph RecordsAccess["Patient record access"]
+        Z[Authorised staff review and update patient information]
+    end
+
     subgraph Discharge
-        X[Discharge process]
-        Y[Inpatient episode completed]
-        X --> Y
+        AA[Discharge process]
+        AB[Inpatient episode completed]
+        AA --> AB
     end
 
     A --> B --> D
     D --> E --> F
     D --> G --> H --> P
     E --> I --> J
-    F --> S
     E --> K
+    F --> S
     C --> L --> M --> Q --> R --> S
     J --> S
-    S --> T --> N --> O --> V --> W
-    P --> U
-    W --> U
-    U -->|When inpatient stay ends| X
+    S --> T --> N --> U
+    U -->|Yes| O --> V --> W --> Z
+    U -->|No, and patient is stable| X --> Y
+    P --> Z
+    Z -->|When inpatient stay ends| AA
