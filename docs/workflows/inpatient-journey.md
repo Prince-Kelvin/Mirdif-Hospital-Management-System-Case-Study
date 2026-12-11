@@ -6,47 +6,50 @@
 
 The inpatient journey has two initial admission routes:
 
-- **Emergency cases:** Emergency patients commonly arrive by ambulance services, for example following road accidents or gunshot injuries. They are taken directly to the Emergency Room (ER) for immediate attention and treatment. The Nurse and Medical Records Team receive the patient. While the patient is being attended to, the Medical Records Team obtains whatever patient details are available from the ambulance team and uses them to create or update the digital patient record. The Hospital Management System records or assigns the emergency admission to the ER.
+- **Emergency cases:** Emergency patients may arrive through ambulance services that are not necessarily operated by the hospital. For example, an emirate ambulance service may bring a patient to Mirdif Private Hospital because an accident or other emergency occurred nearby. The patient is taken directly to the Emergency Room (ER) for immediate attention. The Nurse and Medical Records Team receive the patient. While the patient is being attended to, the Medical Records Team obtains whatever details are available from the ambulance team and uses them to create or update the digital patient record. Emergency attention is not delayed until record capture is complete.
 - **Non-emergency admissions:** Walk-in or referred patients who are not emergency cases are automatically assigned to the General Ward. The system uses occupied and available bed information to support bed allocation.
 
-For emergency arrivals, immediate patient attention and information capture take place concurrently; completion of registration or record capture is not represented as a prerequisite for care.
+**After emergency treatment and stabilisation**, the doctor assesses the patient's condition and determines the appropriate specialist department, such as Orthopaedics or Oncology. Bed availability in that department is also considered:
 
-**After emergency treatment and initial assessment**, the doctor determines the appropriate specialist department based on the patient's condition. The availability of beds in the relevant department is also considered before the patient is assigned or transferred there. Examples of specialist departments include Orthopaedics and Oncology. The same broad clinical assessment may lead to specialist referral for a non-emergency inpatient following consultation. The patient's digital record is updated and made available to authorised staff for ongoing care and ward rounds. The journey concludes through the discharge process.
+- If an appropriate bed is available, the patient is assigned or transferred to the relevant specialist department within the hospital.
+- If the patient is stable but the hospital does not have capacity in the required specialist department, the patient may be referred to another hospital, where further care is taken over.
 
-The account confirms that bed availability is considered in specialist placement, but does not establish what happens if the preferred department has no available bed. That exception path is therefore not specified in this reconstruction.
+This reflects the hospital's capacity constraints and the role of proximity in initial emergency transport. The account does not establish the process for patients who are not stable for transfer when the required specialist bed is unavailable; that exception is not specified here.
+
+The same broad doctor-led assessment and specialist placement considerations may apply to non-emergency inpatients following consultation. The patient's digital record is made available to authorised staff for ongoing care and ward rounds. The journey concludes through the applicable discharge or transfer process.
 
 ## Reconstructed swimlane-style workflow
 
 ```mermaid
 flowchart LR
     subgraph Arrival["Patient arrival"]
-        A[Patient arrives at hospital]
-        B[Ambulance service transports emergency patient]
+        A[Emergency occurs within nearby catchment]
+        B[Ambulance service transports patient to nearby hospital]
         C[Walk-in or referred non-emergency patient]
     end
 
-    subgraph EmergencyRoom["Emergency Room"]
-        D[Patient is taken directly to ER]
-        E[Receive patient and begin immediate attention]
-        F[Provide emergency treatment]
+    subgraph ER["Emergency Room"]
+        D[Patient taken directly to ER]
+        E[ER team receives patient and begins immediate attention]
+        F[Provide emergency treatment and stabilise patient]
     end
 
-    subgraph MedicalRecords["Medical Records Team"]
+    subgraph Records["Medical Records Team"]
         G[Obtain available patient details from ambulance team]
         H[Create or update digital patient record]
     end
 
     subgraph Nurse["Nurse"]
         I[Receive patient and support immediate care]
-        J[Provide ongoing nursing care]
+        J[Provide nursing care]
     end
 
     subgraph HMS["Hospital Management System"]
-        K[Record or assign emergency admission to ER]
+        K[Record emergency admission to ER]
         L[Check General Ward bed availability]
         M[Automatically assign non-emergency admission to General Ward]
-        N[Check bed availability in appropriate specialist department]
-        O[Record or support specialist-department assignment]
+        N[Check bed availability in doctor-selected specialist department]
+        O[Record or support internal department assignment]
         P[Make updated patient information available to authorised staff]
     end
 
@@ -56,46 +59,58 @@ flowchart LR
     end
 
     subgraph Doctor["Doctor / medical professional"]
-        S[Assess patient after initial attention or consultation]
-        T[Determine appropriate care department]
-        U[Review latest available patient information]
+        S[Assess patient after emergency treatment or consultation]
+        T[Determine appropriate specialist department]
+        U{Bed available in that department?}
     end
 
     subgraph Specialist["Specialist department"]
-        V[Receive patient after department assignment]
+        V[Receive patient within hospital]
         W[Provide specialist care]
     end
 
+    subgraph External["External hospital"]
+        X[Refer stable patient to another hospital]
+        Y[Receiving hospital takes over further care]
+    end
+
+    subgraph RecordsAccess["Patient record access"]
+        Z[Authorised staff review and update patient information]
+    end
+
     subgraph Discharge
-        X[Discharge process]
-        Y[Inpatient episode completed]
-        X --> Y
+        AA[Discharge process]
+        AB[Inpatient episode completed]
+        AA --> AB
     end
 
     A --> B --> D
     D --> E --> F
     D --> G --> H --> P
     E --> I --> J
-    F --> S
     E --> K
+    F --> S
     C --> L --> M --> Q --> R --> S
     J --> S
-    S --> T --> N --> O --> V --> W
-    P --> U
-    W --> U
-    U -->|When inpatient stay ends| X
+    S --> T --> N --> U
+    U -->|Yes| O --> V --> W --> Z
+    U -->|No, and patient is stable| X --> Y
+    P --> Z
+    Z -->|When inpatient stay ends| AA
 ```
 
-The Medical Records Team lane reflects the confirmed responsibility for collecting patient information and creating or updating the initial inpatient record. The emergency arrival, ambulance handover, concurrent attention and information capture, emergency treatment, doctor-led specialist selection, and consideration of specialist bed availability reflect the contributor's account. The diagram does not prescribe clinical decisions, discharge criteria, clinical documentation fields, user permissions or technical security controls that have not been verified. Other lanes describe functional responsibilities rather than unverified staff job titles.
+The Medical Records Team lane reflects the confirmed responsibility for collecting patient information and creating or updating the initial inpatient record. The emergency arrival, ambulance handover, concurrent attention and information capture, stabilisation, doctor-led specialist selection, internal bed check and referral of a stable patient to another hospital when the required department lacks capacity reflect the contributor's account. The diagram does not prescribe clinical decisions, transfer protocols, discharge criteria, clinical documentation fields, user permissions or technical security controls that have not been verified. Other lanes describe functional responsibilities rather than unverified staff job titles.
 
 ## Information and workflow considerations
 
-- Emergency patients commonly arrive by ambulance and are taken directly to the ER.
-- The Nurse and Medical Records Team receive emergency patients; available details are obtained from the ambulance team.
-- Immediate patient attention and record capture occur concurrently.
-- The Hospital Management System records or assigns emergency admissions to the ER.
-- After emergency treatment, the doctor determines the appropriate specialist department based on the patient's condition.
-- Bed availability in the relevant specialist department is considered before assignment or transfer.
+- Emergency patients may be brought by external or emirate ambulance services, not only hospital-owned ambulances.
+- Proximity to the incident location can influence which hospital receives the emergency patient.
+- Emergency patients are taken directly to the ER for immediate attention.
+- The Nurse and Medical Records Team receive emergency patients; available details are obtained from the ambulance team while care proceeds.
+- Emergency treatment and stabilisation precede the doctor's specialist placement decision.
+- The doctor selects the appropriate specialist department based on the patient's condition.
+- Bed availability in the selected department is considered before internal assignment or transfer.
+- If the required specialist department has no capacity and the patient is stable, the patient may be referred to another hospital for further care.
 - Non-emergency walk-in or referred admissions are automatically assigned to the General Ward, with bed allocation informed by occupied and available bed counts.
 - Updated patient information is made available to authorised staff for ongoing care and ward rounds.
-- Discharge marks the end of the inpatient journey represented here.
+- The workflow ends with discharge or, where applicable, transfer of care to another hospital.
