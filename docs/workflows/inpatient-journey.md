@@ -16,7 +16,13 @@ The inpatient journey has two initial admission routes:
 
 This reflects the hospital's capacity constraints and the role of proximity in initial emergency transport. The account does not establish the process for patients who are not stable for transfer when the required specialist bed is unavailable; that exception is not specified here.
 
-The same broad doctor-led assessment and specialist placement considerations may apply to non-emergency inpatients following consultation. The patient's digital record is made available to authorised staff for ongoing care and ward rounds. The journey concludes through the applicable discharge or transfer process.
+The same broad doctor-led assessment and specialist placement considerations may apply to non-emergency inpatients following consultation. The patient's digital record is made available to authorised staff for ongoing care and ward rounds.
+
+### Bed turnover after a patient leaves
+
+Each department has a defined bed capacity. When a patient leaves a bed through discharge, referral/transfer to another hospital, or death, the bed does **not** immediately become available for another patient. It is placed on hold for approximately 24 hours while housekeeping cleans and prepares it, including changing the sheets. Once housekeeping has completed the preparation, the bed status is updated in the Hospital Management System to **Vacant**, making it available for a new patient. The approximate 24-hour hold is not itself the trigger for vacancy; completion of housekeeping and the subsequent status update are.
+
+The account does not yet identify which staff role performs the final bed-status update, so the workflow leaves that responsibility unassigned.
 
 ## Reconstructed swimlane-style workflow
 
@@ -79,9 +85,22 @@ flowchart LR
     end
 
     subgraph Discharge
-        AA[Discharge process]
-        AB[Inpatient episode completed]
+        AA[Patient leaves through discharge, transfer or death]
+        AB[Patient bed is released for turnover]
         AA --> AB
+    end
+
+    subgraph Housekeeping["Housekeeping"] 
+        AC[Bed placed on hold for approximately 24 hours]
+        AD[Clean bed, change sheets and prepare for next patient]
+        AE[Housekeeping completes bed preparation]
+        AC --> AD --> AE
+    end
+
+    subgraph BedStatus["Hospital Management System – bed status"] 
+        AF[Bed remains unavailable during housekeeping]
+        AG[Update bed status to vacant after housekeeping completes]
+        AF --> AG
     end
 
     A --> B --> D
@@ -97,6 +116,9 @@ flowchart LR
     U -->|No, and patient is stable| X --> Y
     P --> Z
     Z -->|When inpatient stay ends| AA
+    AB --> AC
+    AC --> AF
+    AE --> AG
 ```
 
 The Medical Records Team lane reflects the confirmed responsibility for collecting patient information and creating or updating the initial inpatient record. The emergency arrival, ambulance handover, concurrent attention and information capture, stabilisation, doctor-led specialist selection, internal bed check and referral of a stable patient to another hospital when the required department lacks capacity reflect the contributor's account. The diagram does not prescribe clinical decisions, transfer protocols, discharge criteria, clinical documentation fields, user permissions or technical security controls that have not been verified. Other lanes describe functional responsibilities rather than unverified staff job titles.
@@ -113,4 +135,9 @@ The Medical Records Team lane reflects the confirmed responsibility for collecti
 - If the required specialist department has no capacity and the patient is stable, the patient may be referred to another hospital for further care.
 - Non-emergency walk-in or referred admissions are automatically assigned to the General Ward, with bed allocation informed by occupied and available bed counts.
 - Updated patient information is made available to authorised staff for ongoing care and ward rounds.
-- The workflow ends with discharge or, where applicable, transfer of care to another hospital.
+- Each department has a defined bed capacity.
+- When a patient leaves through discharge, referral/transfer or death, the bed is placed on hold for approximately 24 hours for housekeeping.
+- Housekeeping cleans and prepares the bed, including changing the sheets.
+- Only after housekeeping completes the preparation is the bed status updated to Vacant in the Hospital Management System.
+- The workflow includes the bed-turnover stage; the staff role responsible for the final bed-status update has not yet been confirmed.
+- The patient journey ends through discharge or, where applicable, transfer of care to another hospital.
