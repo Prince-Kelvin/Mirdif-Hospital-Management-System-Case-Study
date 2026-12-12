@@ -38,6 +38,10 @@ The attending doctor can also enter a remark in the patient's record and request
 
 When the Laboratory Team uploads a requested test result, HMS automatically notifies the medical team assigned to that patient. This includes the attending doctor, the nurse and any other concerned medical personnel with an active clinical interest in the patient's care. The notification informs the relevant care team that the result is available, rather than requiring each person to discover the upload by repeatedly checking the record.
 
+The timing and manner of the doctor's review can vary with the patient's case. In some cases, the attending doctor reviews the uploaded result after receiving the notification and adds an interpretation or remark to the patient's history. In other cases, the result is reviewed and discussed during a subsequent ward round, with the relevant clinical outcome documented in the patient's history. The workflow therefore allows both an individual review after upload and a review as part of the coordinated ward-round process.
+
+This flexibility supports continuity of care because responsibility for a patient may involve different attending doctors over time. A doctor taking over or reviewing the patient can consult the existing history—including earlier diagnoses, treatment decisions, clinical remarks and laboratory results—to understand the case and previous care before determining the next course of treatment. The record provides context for ongoing clinical decisions rather than requiring each doctor to approach the patient as an entirely new case.
+
 These categories identify the responsible contributors to different parts of the clinical record and provide visibility into the test and medication information recorded during inpatient care. The examples above are confirmed categories and fields; they should not be treated as an exhaustive list of all department-specific record sections.
 
 ### Coordinated ward rounds and senior clinical review
