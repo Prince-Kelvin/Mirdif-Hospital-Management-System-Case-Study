@@ -26,6 +26,16 @@ At the patient's bedside, the doctor can retrieve the patient's record using the
 
 The attending doctor reviews the existing notes before carrying out an examination and adding further findings or treatment information. When a doctor, nurse or other authorised staff member saves a remark or update, it becomes visible to other authorised medical officers immediately; it does not require prior review or approval by the Medical Records Team or another approver. The update is associated with the name of the person who entered it. This creates continuity between successive care providers: the next doctor can see what has already been done and continue care with the benefit of the recorded history, rather than relying only on verbal handover or treating without that context.
 
+### Coordinated ward rounds and senior clinical review
+
+Ward rounds are generally coordinated activities involving the attending doctors, nurses and other relevant medical staff together. The attending doctor remains primarily responsible for the patient's treatment plan. A senior consultant may also participate in or observe the ward round and offer professional input based on the patient's condition and the consultant's observations.
+
+Senior consultant suggestions and recommendations are not automatically adopted. The concerned doctors attend a separate clinical discussion meeting, where they can explain or defend their existing approach and discuss why a proposed recommendation may or may not be appropriate. The participants discuss the matter before reaching a conclusion.
+
+Following the discussion, the attending doctor updates the patient's history in HMS to record the outcome: either the recommendation agreed upon or that no change was made. Separately, the meeting itself is captured in HMS for audit purposes. This meeting record has restricted visibility: it is accessible only to the Medical Director and designated senior medical professionals in the relevant practice, including the attending doctor and senior consultant. It is not visible to general hospital users.
+
+The patient history and the restricted meeting record therefore serve different purposes: the former records the resulting clinical decision or absence of change, while the latter preserves the discussion for authorised clinical audit and oversight.
+
 ### Changes to medication, treatment and care instructions
 
 When a doctor changes a patient's medication, treatment or care instructions, the Nursing Team is automatically notified through two channels:
