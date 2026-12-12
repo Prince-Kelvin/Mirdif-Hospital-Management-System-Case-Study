@@ -55,7 +55,7 @@ See [`docs/workflows/store-consumables.md`](docs/workflows/store-consumables.md)
 ### Inpatient Management
 The analysis covered the patient journey from admission through care and discharge, including patient information capture, assignment to a department or ward, responsible-doctor assignment and access to updated patient information during clinical reviews and ward rounds.
 
-See [`docs/workflows/inpatient-journey.md`](docs/workflows/inpatient-journey.md) and [`docs/requirements/inpatient-management.md`](docs/requirements/inpatient-management.md).
+See [`docs/project/inpatient-management-brd.md`](docs/project/inpatient-management-brd.md) for the reconstructed business-level requirements, [`docs/workflows/inpatient-journey.md`](docs/workflows/inpatient-journey.md) for the process narrative, and [`docs/requirements/inpatient-management.md`](docs/requirements/inpatient-management.md) for detailed illustrative functional requirements.
 
 The requirements-to-backlog-to-UAT links are documented in the [Inpatient Requirements Traceability Matrix](docs/traceability/inpatient-requirements-traceability-matrix.md).
 
