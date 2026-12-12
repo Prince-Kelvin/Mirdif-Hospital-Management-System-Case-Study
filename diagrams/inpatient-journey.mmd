@@ -62,6 +62,27 @@ flowchart LR
         R7[Save update and make it visible to authorised medical officers without approval]
     end
 
+
+    subgraph WardRound["Coordinated ward round"]
+        WR1[Attending doctor, nurses and relevant medical staff conduct ward round together]
+        WR2[Attending doctor remains responsible for patient's treatment plan]
+        WR3[Senior consultant provides observations and possible recommendations]
+    end
+
+    subgraph ClinicalReview["Separate clinical discussion meeting"]
+        CR1[Concerned doctors attend discussion with senior consultant]
+        CR2[Doctors discuss, explain or defend current treatment approach]
+        CR3{Conclusion reached}
+        CR4[Recommendation agreed]
+        CR5[No change to treatment]
+    end
+
+    subgraph ClinicalRecords["HMS – clinical records"]
+        CR6[Attending doctor updates patient's history with agreed recommendation or no change]
+        CR7[Capture meeting record for audit purposes]
+        CR8[Restrict meeting-record visibility to Medical Director and designated senior medical professionals in the relevant practice, including attending doctor and senior consultant]
+    end
+
     subgraph TreatmentUpdate["Doctor / medical officer"]
         TU1[Change patient's medication, treatment or care instruction]
         TU2[Save updated instruction in patient record]
@@ -160,6 +181,15 @@ flowchart LR
     P --> Z
     R1 --> R2 --> R3 --> R4 --> R5 --> R6 --> R7
     R7 --> R3
+    W --> WR1
+    WR1 --> WR2
+    WR1 --> WR3 --> CR1
+    WR2 --> CR1
+    CR1 --> CR2 --> CR3
+    CR3 -->|Recommendation accepted| CR4 --> CR6
+    CR3 -->|No change agreed| CR5 --> CR6
+    CR2 --> CR7 --> CR8
+    CR6 --> R3
     R5 --> TU1
     TU1 --> TU2 --> TU3 --> TU5 --> TU6 --> TU7
     TU2 --> TU4 --> TU6
