@@ -84,6 +84,14 @@ flowchart LR
         LAB5[Attending doctor, nurse and other concerned medical personnel receive notification]
     end
 
+    subgraph ResultReview["Attending doctor / clinical team"]
+        LAB6{When is the result reviewed?}
+        LAB7[Doctor reviews uploaded result after notification]
+        LAB8[Doctor adds interpretation or remark to patient's history]
+        LAB9[Result is reviewed and discussed during a subsequent ward round]
+        LAB10[Document relevant clinical outcome in patient's history]
+    end
+
     subgraph WardRound["Coordinated ward round"]
         WR1[Attending doctor, nurses and relevant medical staff conduct ward round together]
         WR2[Attending doctor remains responsible for patient's treatment plan]
@@ -208,6 +216,12 @@ flowchart LR
     CAT1 --> CAT4
     R5 --> LAB1 --> LAB2 --> LAB3 --> CAT3
     LAB3 --> LAB4 --> LAB5
+    LAB5 --> LAB6
+    LAB6 -->|Review after notification| LAB7 --> LAB8
+    LAB6 -->|Review during ward round| LAB9 --> LAB10
+    LAB8 --> R3
+    LAB10 --> R3
+    LAB9 --> WR1
     W --> WR1
     WR1 --> WR2
     WR1 --> WR3 --> CR1
