@@ -30,6 +30,10 @@
 | UAT-IP-21 | Bed turnover | A patient leaves a bed and housekeeping preparation is pending. | The bed remains unavailable during the turnover process and is not marked Vacant merely because approximately 24 hours have elapsed. |
 | UAT-IP-22 | Bed-status validation | Housekeeping has prepared the bed and the Housekeeping Manager has updated its record. | The Ward Nurse/Matron can validate the update; following validation, the bed can be marked Vacant and the Medical Records Team notified. |
 
+| UAT-IP-23 | Clinical record categories | A patient is admitted to a department with applicable clinical record categories. | An authorised clinical user can locate the relevant diagnosis, laboratory-result and medication-administration categories where applicable. |
+| UAT-IP-24 | Laboratory result details | The Laboratory Team uploads a test result with available test and sample information. | The result entry displays the available test name, test date, sample collected, collector, tester and upload date. |
+| UAT-IP-25 | Billing handoff | A doctor records that a patient is ready for discharge. | The relevant patient record and billing details are sent to the Billing Department for financial clearance. |
+
 ## Testing context from my role
 
 I coordinated and monitored UAT sessions alongside the hospital QA tester. Developed functionality was tested on the development platform before production deployment.
