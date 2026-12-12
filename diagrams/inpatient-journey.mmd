@@ -63,6 +63,21 @@ flowchart LR
     end
 
 
+
+    subgraph ClinicalCategories["Department-specific patient record"]
+        CAT1[Clinical record categories vary by admitted department]
+        CAT2[Attending doctor updates diagnosis]
+        CAT3[Laboratory Team updates laboratory results]
+        CAT4[Nursing Team updates medication administration]
+        CAT5[Lab result shows test, test date, sample collected, collector, tester and upload date]
+    end
+
+    subgraph LabRequest["Doctor and Laboratory Team"]
+        LAB1[Attending doctor adds remark and requests additional test, for example Widal]
+        LAB2[HMS notifies Laboratory Team of the test request]
+        LAB3[Laboratory Team carries out requested test and uploads result]
+    end
+
     subgraph WardRound["Coordinated ward round"]
         WR1[Attending doctor, nurses and relevant medical staff conduct ward round together]
         WR2[Attending doctor remains responsible for patient's treatment plan]
@@ -181,6 +196,11 @@ flowchart LR
     P --> Z
     R1 --> R2 --> R3 --> R4 --> R5 --> R6 --> R7
     R7 --> R3
+    R3 --> CAT1
+    CAT1 --> CAT2
+    CAT1 --> CAT3 --> CAT5
+    CAT1 --> CAT4
+    R5 --> LAB1 --> LAB2 --> LAB3 --> CAT3
     W --> WR1
     WR1 --> WR2
     WR1 --> WR3 --> CR1
