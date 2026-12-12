@@ -26,6 +26,18 @@ At the patient's bedside, the doctor can retrieve the patient's record using the
 
 The attending doctor reviews the existing notes before carrying out an examination and adding further findings or treatment information. When a doctor, nurse or other authorised staff member saves a remark or update, it becomes visible to other authorised medical officers immediately; it does not require prior review or approval by the Medical Records Team or another approver. The update is associated with the name of the person who entered it. This creates continuity between successive care providers: the next doctor can see what has already been done and continue care with the benefit of the recorded history, rather than relying only on verbal handover or treating without that context.
 
+### Department-specific clinical record categories and laboratory requests
+
+The patient's clinical record is organised into categories, and the available categories can vary depending on the department in which the patient is admitted. The confirmed examples include:
+
+- **Diagnosis:** Updated by the attending doctor.
+- **Laboratory results:** Updated by the Laboratory Team for tests requested for the patient. A result entry can show the test (for example, MP++), the date the test was carried out, the sample collected, the person who collected the sample, the person who performed the test and when the result was uploaded.
+- **Medication administration:** Updated by the Nursing Team to document medication administration.
+
+The attending doctor can also enter a remark in the patient's record and request an additional laboratory test. For example, the doctor may request a Widal test. When the request is entered, the HMS notifies the Laboratory Team so that the requested test can be followed up.
+
+These categories identify the responsible contributors to different parts of the clinical record and provide visibility into the test and medication information recorded during inpatient care. The examples above are confirmed categories and fields; they should not be treated as an exhaustive list of all department-specific record sections.
+
 ### Coordinated ward rounds and senior clinical review
 
 Ward rounds are generally coordinated activities involving the attending doctors, nurses and other relevant medical staff together. The attending doctor remains primarily responsible for the patient's treatment plan. A senior consultant may also participate in or observe the ward round and offer professional input based on the patient's condition and the consultant's observations.
