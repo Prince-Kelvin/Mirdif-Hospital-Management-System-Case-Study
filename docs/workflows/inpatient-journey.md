@@ -36,6 +36,8 @@ The patient's clinical record is organised into categories, and the available ca
 
 The attending doctor can also enter a remark in the patient's record and request an additional laboratory test. For example, the doctor may request a Widal test. When the request is entered, the HMS notifies the Laboratory Team so that the requested test can be followed up.
 
+When the Laboratory Team uploads a requested test result, HMS automatically notifies the medical team assigned to that patient. This includes the attending doctor, the nurse and any other concerned medical personnel with an active clinical interest in the patient's care. The notification informs the relevant care team that the result is available, rather than requiring each person to discover the upload by repeatedly checking the record.
+
 These categories identify the responsible contributors to different parts of the clinical record and provide visibility into the test and medication information recorded during inpatient care. The examples above are confirmed categories and fields; they should not be treated as an exhaustive list of all department-specific record sections.
 
 ### Coordinated ward rounds and senior clinical review
