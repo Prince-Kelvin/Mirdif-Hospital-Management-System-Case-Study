@@ -78,6 +78,12 @@ flowchart LR
         LAB3[Laboratory Team carries out requested test and uploads result]
     end
 
+
+    subgraph LabResultAlerts["Hospital Management System – result notifications"]
+        LAB4[Notify medical team assigned to the patient when result is uploaded]
+        LAB5[Attending doctor, nurse and other concerned medical personnel receive notification]
+    end
+
     subgraph WardRound["Coordinated ward round"]
         WR1[Attending doctor, nurses and relevant medical staff conduct ward round together]
         WR2[Attending doctor remains responsible for patient's treatment plan]
@@ -201,6 +207,7 @@ flowchart LR
     CAT1 --> CAT3 --> CAT5
     CAT1 --> CAT4
     R5 --> LAB1 --> LAB2 --> LAB3 --> CAT3
+    LAB3 --> LAB4 --> LAB5
     W --> WR1
     WR1 --> WR2
     WR1 --> WR3 --> CR1
