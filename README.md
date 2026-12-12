@@ -57,6 +57,8 @@ The analysis covered the patient journey from admission through care and dischar
 
 See [`docs/workflows/inpatient-journey.md`](docs/workflows/inpatient-journey.md) and [`docs/requirements/inpatient-management.md`](docs/requirements/inpatient-management.md).
 
+The requirements-to-backlog-to-UAT links are documented in the [Inpatient Requirements Traceability Matrix](docs/traceability/inpatient-requirements-traceability-matrix.md).
+
 ## Reported project outcomes
 
 The system was successfully deployed. Outcomes described from my project experience include:
