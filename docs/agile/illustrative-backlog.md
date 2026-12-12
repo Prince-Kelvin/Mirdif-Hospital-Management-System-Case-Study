@@ -27,6 +27,10 @@
 | IP-18 | Bed turnover | As a Housekeeping Manager, I want to update the bed record after housekeeping preparation so that the bed can proceed through validation before becoming vacant. | Given housekeeping has cleaned and prepared the bed, when the manager updates the bed record, then the Ward Nurse/Matron can validate the status before it is set to Vacant. |
 | IP-19 | Bed-status validation | As a Ward Nurse/Matron, I want to validate a bed-status update so that a bed is not marked vacant before the required preparation and validation steps are complete. | Given the Housekeeping Manager has updated a prepared bed, when the Ward Nurse/Matron validates the update, then the bed status can be set to Vacant and the Medical Records Team is notified. |
 
+| IP-20 | Clinical record categories | As an authorised clinical user, I want the patient record to present the relevant clinical information categories for the patient's department so that I can locate diagnosis, laboratory and medication information. | Given a patient is admitted to a department, when an authorised user opens the clinical record, then the applicable categories are available, including diagnosis, laboratory results and medication administration where relevant. |
+| IP-21 | Laboratory result details | As an authorised clinical user, I want uploaded laboratory results to show the available test and sample details so that I can understand what was tested and when. | Given the Laboratory Team uploads a result, then the result entry displays the available test name, test date, sample collected, collector, tester and upload date. |
+| IP-22 | Billing handoff | As a Billing staff member, I want to receive the relevant patient record and billing details when discharge readiness is recorded so that I can begin financial clearance. | Given the doctor records discharge readiness, when the handoff is initiated, then the relevant patient record and billing details are sent to the Billing Department. |
+
 ## Example refinement checklist
 
 - Is the user/persona clear?
